@@ -321,3 +321,135 @@ body {
 }
 
 /* Pets styles end */
+
+/* Help styles start */
+
+.help-section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.help-title {
+    max-width: 310px;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.help-nav {
+    display: flex;
+    justify-content: center;
+}
+
+.help-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    list-style: none;
+    width: 1026px;
+    height: 281px;
+    align-content: stretch;
+    gap: 120px;
+}
+
+.help-nav-item {
+    min-width: 20%;
+    font-family: 'Georgia';
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 115%;
+    text-align: center;
+    letter-spacing: 0.06em;
+    color: #545454;
+}
+
+.help-card {
+    height: 82px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.help-icon {
+    height: 60px;
+}
+
+/* Help styles end */
+
+/* Donation styles start */
+
+.donation-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right: 25px;
+}
+
+.donation-wrapper {
+    max-width: 380px;
+}
+
+.donation-img {
+    width: 505px;
+    height: 261px;
+}
+
+.donation-title {
+    max-width: 300px;
+    letter-spacing: 0.06em;
+}
+
+.donation-bank {
+    font-family: 'Georgia';
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 110%;
+}
+
+.donation-description {
+    font-family: 'Arial';
+    font-weight: 400;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+/* Donation styles end */
+/* Main styles end */
+
+/* Footer styles start */
+
+.footer-container {
+    padding-top: 56px;
+    padding-bottom: 60px;
+    background-image: url('../../assets/images/Footer.jpg');
+    display: flex;
+    gap: 160px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.h2-title-white {
+    font-family: 'Georgia';
+    font-weight: 400;
+    font-size: 35px;
+    line-height: 130%;
+    color: white;
+    max-width: 278px;
+    margin: 0;
+}
+
+.contacts-text {
+    font-family: 'Georgia';
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 115%;
+    color: var(--color-main);
+}
+
+/* Footer styles end */
