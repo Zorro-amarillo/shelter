@@ -454,8 +454,10 @@ body {
 /* Footer styles start */
 
 .footer-container {
+    height: 350px;
     padding-top: 56px;
     padding-bottom: 60px;
+    padding-left: 45px;
     background-image: url('../../assets/images/Footer.jpg');
     display: flex;
     gap: 160px;
@@ -482,6 +484,14 @@ body {
     font-size: 20px;
     line-height: 115%;
     color: var(--color-main);
+}
+
+.footer-contacts {
+    max-width: 278px;
+}
+
+.footer-address {
+    max-width: 302px;
 }
 
 /* Footer styles end */
