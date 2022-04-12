@@ -327,7 +327,6 @@ body {
 .help-section {
     display: flex;
     flex-direction: column;
-    margin-bottom: 10px;
 }
 
 .help-title {
@@ -384,11 +383,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-right: 25px;
+    gap: 30px;
 }
 
 .donation-wrapper {
+    display: flex;
+    flex-direction: column;
     max-width: 380px;
+    gap: 20px;
 }
 
 .donation-img {
@@ -398,6 +400,10 @@ body {
 
 .donation-title {
     max-width: 300px;
+    font-family: 'Georgia';
+    font-weight: 400;
+    font-size: 35px;
+    line-height: 130%;
     letter-spacing: 0.06em;
 }
 
@@ -406,6 +412,7 @@ body {
     font-weight: 400;
     font-size: 15px;
     line-height: 110%;
+    letter-spacing: 0.06em;
 }
 
 .donation-description {
@@ -414,6 +421,31 @@ body {
     font-style: italic;
     font-size: 12px;
     line-height: 18px;
+}
+
+.credit-card {
+    width: 349px;
+    height: 43px;
+    left: 0px;
+    top: 147px;
+    background: #F1CDB3;
+    border-radius: 9px;
+    border: none;
+    font-family: 'Georgia';
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 115%;
+    letter-spacing: 0.06em;
+    color: #545454;
+}
+
+.legal-info {
+    font-family: 'Arial';
+    font-style: italic;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: #B2B2B2;
 }
 
 /* Donation styles end */
