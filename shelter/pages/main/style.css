@@ -522,6 +522,7 @@ body {
     font-size: 20px;
     line-height: 115%;
     color: var(--color-main);
+    text-decoration: none;
 }
 
 .footer-contacts {
