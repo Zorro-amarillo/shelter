@@ -1,0 +1,13 @@
+.header-container {
+    background: none;
+}
+
+.logo-title,
+.logo-subtitle,
+.nav-link {
+    color: #545454;
+}
+
+.nav-link.active {
+    color: #292929;
+}
