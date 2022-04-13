@@ -72,6 +72,12 @@ body {
     width: 207px;
     height: 52px;
     border: none;
+    transition: .3s;
+}
+
+.button:hover {
+    cursor: pointer;
+    background: #FDDCC4;
 }
 
 /* Header styles start */
@@ -90,7 +96,13 @@ body {
     background-position: center 0;
 }
 
+.logo-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
 .logo-title {
+    text-decoration: none;
     font-family: 'Georgia';
     font-size: 32px;
     color: var(--color-main);
@@ -101,6 +113,7 @@ body {
 }
 
 .logo-subtitle {
+    text-decoration: none;
     font-family: 'Arial';
     font-weight: 400px;
     font-size: 13px;
@@ -108,6 +121,10 @@ body {
     letter-spacing: 0.1em;
     margin: 0;
     color: white;
+}
+
+.nav {
+    margin-top: 18px;
 }
 
 .nav-list {
@@ -254,6 +271,7 @@ body {
     border-radius: 100px;
     background: transparent;
     align-self: center;
+    transition: .3s;
 }
 
 .arrow-right {
@@ -265,6 +283,14 @@ body {
     background: transparent;
     align-self: center;
     justify-self: right;
+    transition: .3s;
+}
+
+.arrow-left:hover,
+.arrow-right:hover {
+    cursor: pointer;
+    background: #FDDCC4;
+    border: none;
 }
 
 .pet-card-one {
@@ -294,6 +320,11 @@ body {
 
 .pets-button {
     width: 261px;
+    transition: .3s;
+}
+
+.pets-button:hover {
+    cursor: pointer;
 }
 
 .pet-name {
@@ -318,6 +349,13 @@ body {
     line-height: 130%;
     letter-spacing: 0.06em;
     color: #292929;
+    transition: .3s;
+}
+
+.button-transparent:hover {
+    cursor: pointer;
+    background: #FDDCC4;
+    border: none;
 }
 
 /* Pets styles end */
