@@ -511,8 +511,8 @@ body {
     font-weight: 400;
     font-size: 35px;
     line-height: 130%;
+    letter-spacing: 0.06em;
     color: white;
-    max-width: 278px;
     margin: 0;
 }
 
@@ -523,14 +523,25 @@ body {
     line-height: 115%;
     color: var(--color-main);
     text-decoration: none;
+    letter-spacing: 0.06em;
 }
 
 .footer-contacts {
-    max-width: 278px;
+    max-width: 280px;
+    display: flex;
+    flex-direction: space-around;
+    gap: 40px;
 }
 
 .footer-address {
     max-width: 302px;
+    display: flex;
+    gap: 20px;
+}
+
+.mail,
+.phone {
+    width: 40px;
 }
 
 /* Footer styles end */
