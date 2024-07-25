@@ -19,13 +19,17 @@
 
 :root {
     --color-black: #292929;
+    --color-light: #FAFAFA;
+    --color-light-l: #F6F6F6;
     --color-main: #F1CDB3;
+    --color-main-light: #FDDCC4;
     --color-h2: #545454;
     --color-text: #4C4C4C;
     --font-text: 15px;
     --line-text: 160%;
     --font-h2: 35px;
     --line-h2: 130%;
+    --noise-transparent: url("../../assets/icons/noise_transparent@2x.svg");
 }
 
 * {
@@ -37,6 +41,24 @@
 body {
     margin: 0px;
     padding: 0;
+}
+
+.wrap-with-pattern_top {
+    width: 100%;
+    background: var(--noise-transparent), radial-gradient(100% 215.42% at 0% 0%, #5B483A 0%, #262425 100%), #211F20;
+    background-size: 120px auto, auto 818px, cover;
+}
+
+.wrap-with-pattern_bottom {
+    width: 100%;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    background: var(--noise-transparent), radial-gradient(100% 215.42% at 0% 0%, #513D2F 0%, #1A1A1C 100%), #211F20;
+    background-size: 120px auto, auto, cover;
+}
+
+.wrap_grey-bg {
+    width: 100%;
+    background-color: var(--color-light-l);
 }
 
 .container {
@@ -77,23 +99,20 @@ body {
 
 .button:hover {
     cursor: pointer;
-    background: #FDDCC4;
+    background: var(--color-main-light);
 }
 
 /* Header styles start */
 
 .main-header {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
 }
 
 .header-container {
     display: flex;
     justify-content: space-between;
     padding-top: 30px;
-    background: url('../../assets/images/Start_screen.jpg');
-    background-repeat: no-repeat;
-    background-position: center 0;
 }
 
 .logo-wrapper {
@@ -139,7 +158,8 @@ body {
 
 .nav-item {
     text-decoration: none;
-    font-size: 'Arial';
+    font-family: 'Arial';
+    font-size: 15px;
 }
 
 .nav-link {
@@ -152,22 +172,30 @@ body {
     transition: .3s;
 }
 
+.nav-link:hover {
+    color: var(--color-light);
+}
+
 .nav-link.active {
-    color: #FAFAFA;
-    display: inline;
-    border-bottom: 3px solid #F1CDB3;
+    position: relative;
+    color: var(--color-light);
+    transition: .3s;
+}
+
+.nav-link.active::after {
+    position: absolute;
+    content: "";
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-main);
 }
 
 /* Header styles end */
 
 /* Main styles start */
 /* Start screen styles start */
-
-.main-container {
-    background-image: url('../../assets/images/Start_screen.jpg');
-    background-position: center -90px;
-    background-repeat: no-repeat;
-}
 
 .h1-title {
     font-family: 'Georgia';
@@ -196,7 +224,10 @@ body {
 
 .start-screen-section {
     padding-top: 252px;
-    height: 788px;
+    height: 818px;
+    background-image: url("../../assets/images/start-screen-puppy.png");
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
 }
 
 .start-screen-wrapper {
@@ -218,7 +249,6 @@ body {
 .about-section {
     display: flex;
     justify-content: space-between;
-    padding-top: 110px;
     padding-left: 175px;
     padding-right: 175px;
 }
@@ -269,9 +299,12 @@ body {
 }
 
 .arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 52px;
     height: 52px;
-    border: 2px solid #F1CDB3;
+    border: 2px solid var(--color-main);
     box-sizing: border-box;
     border-radius: 100px;
     background: transparent;
@@ -281,26 +314,28 @@ body {
 
 .arrow:hover {
     cursor: pointer;
-    background: #FDDCC4;
-    border: none;
+    background: var(--color-main-light);
+    border: 2px solid var(--color-main-light);
+}
+
+.pet-card {
+    padding-bottom: 30px;
+    color: var(--color-h2);
+    background-color: var(--color-light);
+    border-radius: 9px;
 }
 
 .pet-card-one {
     grid-column-start: 2;
-    padding-bottom: 30px;
-    color: var(--color-h2);
     margin-right: 35px;
 }
 
 .pet-card-two {
     grid-column-start: 3;
-    padding-bottom: 30px;
-    color: var(--color-h2);
 }
 
 .pet-card-three {
     grid-column-start: 4;
-    color: var(--color-h2);
     margin-left: 35px;
 }
 
@@ -333,7 +368,7 @@ body {
     width: 187px;
     height: 52px;
     border-radius: 100px;
-    border: 2px solid #F1CDB3;
+    border: 2px solid var(--color-main);
     background: transparent;
     font-family: 'Georgia';
     font-weight: 400;
@@ -346,8 +381,8 @@ body {
 
 .button-transparent:hover {
     cursor: pointer;
-    background: #FDDCC4;
-    border: none;
+    background: var(--color-main-light);
+    border: 2px solid var(--color-main-light);
 }
 
 /* Pets styles end */
@@ -469,7 +504,7 @@ body {
     height: 43px;
     left: 0px;
     top: 147px;
-    background: #F1CDB3;
+    background: var(--color-main);
     border-radius: 9px;
     border: none;
     font-family: 'Georgia';
@@ -499,7 +534,9 @@ body {
     padding-top: 56px;
     padding-bottom: 60px;
     padding-left: 40px;
-    background-image: url('../../assets/images/Footer.jpg');
+    background-image: url('../../assets/images/footer-puppy.png');
+    background-position: 940px 100%;
+    background-repeat: no-repeat;
     display: flex;
     gap: 160px;
 }
@@ -527,6 +564,11 @@ body {
     color: var(--color-main);
     text-decoration: none;
     letter-spacing: 0.06em;
+    transition: .3s;
+}
+
+.contacts-text:hover {
+    color: var(--color-light);
 }
 
 .footer-contacts {
