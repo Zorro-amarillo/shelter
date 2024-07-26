@@ -1,8 +1,17 @@
+.pets-main {
+    background-color: var(--color-light-l);
+}
+
 /* Header styles start */
+
+.pets-header .nav-link:hover {
+    color: var(--color-black);
+}
 
 .header-container {
     background: none;
     padding-top: 30px;
+    padding-bottom: 30px;
 }
 
 .logo-title,
@@ -19,16 +28,30 @@
 
 /* Pets section styles start */
 
+.pets-page.pets-title {
+    margin-bottom: 60px;
+}
+
 .cards-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    row-gap: 30px;
+    margin-bottom: 60px;
 }
 
 .card {
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.pets-section .pet-card {
+    padding-bottom: 0;
+}
+
+.pet-card__pet-name {
+    margin-top: 30px;
 }
 
 .button-transparent {
@@ -43,14 +66,24 @@
 
 .btn-paginator-inactive {
     width: 52px;
-    border: 2px solid #CDCDCD;
+    border: 2px solid var(--color-dark-s);
+    color: var(--color-dark-s);
     background: transparent;
     border-radius: 100px;
 }
 
 .arrow.active {
     background: #F1CDB3;
+    border: none;
     cursor: default;
 }
 
 /* Pets section styles end */
+
+/* Header styles start */
+
+.pets-footer .footer-container {
+    padding-top: 55px;
+}
+
+/* Header styles end */
