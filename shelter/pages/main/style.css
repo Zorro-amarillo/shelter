@@ -201,6 +201,10 @@ body {
     background-color: var(--color-main);
 }
 
+.nav-link.active:hover {
+    cursor: default;
+}
+
 /* Header styles end */
 
 /* Main styles start */
