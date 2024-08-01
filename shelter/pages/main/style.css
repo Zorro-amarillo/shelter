@@ -336,6 +336,7 @@ body {
     color: var(--color-h2);
     background-color: var(--color-light);
     border-radius: 9px;
+    overflow: hidden;
 }
 
 .pet-card:hover {
@@ -350,15 +351,18 @@ body {
 .pet-card-one {
     grid-column-start: 2;
     margin-right: 35px;
+    border-radius: 9px;
 }
 
 .pet-card-two {
     grid-column-start: 3;
+    border-radius: 9px;
 }
 
 .pet-card-three {
     grid-column-start: 4;
     margin-left: 35px;
+    border-radius: 9px;
 }
 
 .pets-all-button {
