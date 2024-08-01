@@ -248,6 +248,7 @@ body {
 }
 
 .start-screen-text {
+    color: var(--color-dark-s);
     margin-bottom: 42px;
 }
 
@@ -509,6 +510,7 @@ body {
 }
 
 .donation-bank {
+    color: var(--color-h2);
     font-family: 'Georgia';
     font-weight: 400;
     font-size: 15px;
