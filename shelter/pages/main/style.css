@@ -41,6 +41,7 @@
 
 html {
     scroll-behavior: smooth;
+    font-size: 62.5%;
 }
 
 body {
@@ -67,7 +68,7 @@ body {
 }
 
 .container {
-    width: 1280px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 40px;
 }
@@ -159,7 +160,6 @@ body {
 
 .nav-list {
     display: flex;
-    width: 443px;
     list-style: none;
     gap: 35px;
     margin-left: auto;
@@ -203,6 +203,10 @@ body {
 
 .nav-link.active:hover {
     cursor: default;
+}
+
+.nav__burger-icon {
+    display: none;
 }
 
 /* Header styles end */
@@ -719,3 +723,108 @@ body {
 }
 
 /* Footer styles end */
+
+/* Media queries start */
+
+@media (max-width: 1024px) {
+    html {
+        font-size: 60%; // 9.6px
+    }
+
+    .container {
+        max-width: 1024px;
+        padding: 0 3.75rem;
+    }
+
+    .header-container {
+        padding-top: 30px;
+    }
+}
+
+@media (max-width: 960px) {
+    html {
+        font-size: 56.25%; // 9px
+    }
+
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 50%; // 8px
+    }
+
+    .container {
+        max-width: 768px;
+    }
+}
+
+@media (max-width: 767px) {
+    .nav {
+        display: none;
+    }
+
+    .nav__burger-icon {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 22px;
+        margin-top: 19px;
+    }
+
+    .nav__burger-line {
+        width: 100%;
+        height: 2px;
+        background-color: var(--color-main);
+    }
+}
+
+@media (max-width: 576px) {
+    html {
+        font-size: 47.5%; // 7.6px
+    }
+
+    .container {
+        max-width: 576px;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 43.75%; // 7px
+    }
+
+    .container {
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 380px) {
+    html {
+        font-size: 37.5% // 6px
+    }
+
+    .container {
+        max-width: 380px;
+    }
+}
+
+@media (max-width: 320px) {
+    html {
+        font-size: 31.25%; // 5px
+    }
+
+    .container {
+        max-width: 320px;
+        padding: 0 4rem;
+    }
+
+    .header-container {
+        padding-top: 30px;
+    }
+}
+
+/* Media queries end */
