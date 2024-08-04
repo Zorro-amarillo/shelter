@@ -726,6 +726,13 @@ body {
 
 /* Media queries start */
 
+@media (max-width: 1200px) {
+    .start-screen-section {
+        background-size: 500px auto;
+        padding-top: 140px;
+    }
+}
+
 @media (max-width: 1024px) {
     html {
         font-size: 60%; // 9.6px
@@ -739,6 +746,10 @@ body {
     .header-container {
         padding-top: 30px;
     }
+
+    .start-screen-section {
+        padding-top: 100px;
+    }
 }
 
 @media (max-width: 960px) {
@@ -749,6 +760,11 @@ body {
     .container {
         max-width: 960px;
     }
+
+    .start-screen-section {
+        padding-top: 60px;
+        background-size: 450px auto;
+    }
 }
 
 @media (max-width: 768px) {
@@ -758,6 +774,24 @@ body {
 
     .container {
         max-width: 768px;
+    }
+
+    .start-screen-section {
+        height: 1075px;
+        background-size: 569px 593px;
+    }
+
+    .start-screen-wrapper {
+        margin: 0 auto;
+    }
+
+    .start-screen-wrapper .button {
+        display: block;
+        margin: 0 auto;
+    }
+
+    .wrap-with-pattern_top {
+        background-size: 120px auto, auto 1165px, cover;
     }
 }
 
@@ -780,6 +814,17 @@ body {
         height: 2px;
         background-color: var(--color-main);
     }
+
+    .start-screen-section {
+        height: 1080px;
+        background-size: 90% auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .start-screen-section {
+        height: 1000px;
+    }
 }
 
 @media (max-width: 576px) {
@@ -789,6 +834,11 @@ body {
 
     .container {
         max-width: 576px;
+    }
+
+    .start-screen-section {
+        height: 850px;
+        background-size: 80% auto;
     }
 }
 
@@ -800,6 +850,11 @@ body {
     .container {
         max-width: 480px;
     }
+
+    .start-screen-section {
+        height: 860px;
+        background-size: 100% auto;
+    }
 }
 
 @media (max-width: 380px) {
@@ -810,6 +865,24 @@ body {
     .container {
         max-width: 380px;
     }
+
+    .start-screen-section {
+        height: 733px;
+        background-size: 75% auto;
+        padding-top: 60px;
+    }
+
+    .h1-title {
+        max-width: 250px;
+        margin: 0 auto 42px;
+        text-align: center;
+        letter-spacing: 0.06em;
+        font-size: 5rem;
+    }
+
+    .start-screen-text {
+        text-align: center;
+    }
 }
 
 @media (max-width: 320px) {
@@ -819,11 +892,15 @@ body {
 
     .container {
         max-width: 320px;
-        padding: 0 4rem;
+        padding: 0 2rem;
     }
 
     .header-container {
-        padding-top: 30px;
+        padding: 30px 4rem 0;
+    }
+
+    .start-screen-section {
+        background-size: 260px 271.77px;
     }
 }
 
