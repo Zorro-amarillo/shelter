@@ -735,7 +735,7 @@ body {
     .about-section {
         justify-content: center;
         gap: 6rem;
-        padding: 8.4rem 0 0;
+        padding: 8.4rem 0 100px;
     }
 
     .img-pets {
@@ -759,6 +759,28 @@ body {
 
     .start-screen-section {
         padding-top: 100px;
+    }
+
+    .img-pets {
+        height: 408px;
+        width: 300px;
+        margin-right: 0;
+    }
+
+    .pet-card:nth-child(2) {
+        margin-right: 3.75rem;
+    }
+
+    .pet-card:nth-child(4) {
+        display: none;
+    }
+
+    .pets-title {
+        margin-bottom: 0;
+    }
+
+    .pet-name {
+        margin-bottom: 4rem;
     }
 }
 
@@ -808,19 +830,14 @@ body {
         flex-direction: column;
         align-items: center;
         gap: 0;
-        padding-top: 65px;
+        padding-top: 8.125rem;
+        padding-bottom: 100px;
     }
 
     .about-wrapper {
         order: -1;
         width: 437px;
-        margin-bottom: 80px;
-    }
-
-    .img-pets {
-        height: 408px;
-        width: 300px;
-        margin-right: 0;
+        margin-bottom: 10rem;
     }
 }
 
@@ -854,7 +871,19 @@ body {
     }
 
     .about-section {
-        padding-top: 8.4rem;
+        padding: 8.4rem 0;
+    }
+
+    .about-wrapper {
+        margin-bottom: 8.4rem;
+    }
+
+    .pet-card:nth-child(2) {
+        margin-right: 0;
+    }
+
+    .pet-card:nth-child(3) {
+        display: none;
     }
 }
 
@@ -904,6 +933,38 @@ body {
     .start-screen-section {
         height: 860px;
         background-size: 100% auto;
+    }
+
+    .pets-section {
+        padding-top: 8.4rem;
+    }
+
+    .pet-card {
+        order: -1;
+        width: 100%;
+        margin-bottom: 4rem;
+    }
+
+    .pets-slider {
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 8.4rem 0;
+    }
+
+    .pets-slider > .arrow:first-child {
+        margin-right: 8rem;
+    }
+
+    .pets-slider > .arrow:last-child {
+        margin-left: 8rem;
+    }
+
+    .pet-name {
+        margin-bottom: 6rem;
+    }
+
+    .pets-all-button {
+        margin-top: 0;
     }
 }
 
@@ -955,14 +1016,10 @@ body {
 
     .about-section {
         width: 300px;
-        /* max-width: 300px; */
-        padding-left: 0;
-        padding-right: 0;
     }
 
     .about-wrapper {
         max-width: 300px;
-        margin-bottom: 8.4rem;
     }
 
     .img-pets {
