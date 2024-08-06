@@ -731,6 +731,16 @@ body {
         background-size: 500px auto;
         padding-top: 140px;
     }
+
+    .about-section {
+        justify-content: center;
+        gap: 6rem;
+        padding: 8.4rem 0 0;
+    }
+
+    .img-pets {
+        margin-right: 0;
+    }
 }
 
 @media (max-width: 1024px) {
@@ -793,6 +803,25 @@ body {
     .wrap-with-pattern_top {
         background-size: 120px auto, auto 1165px, cover;
     }
+
+    .about-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding-top: 65px;
+    }
+
+    .about-wrapper {
+        order: -1;
+        width: 437px;
+        margin-bottom: 80px;
+    }
+
+    .img-pets {
+        height: 408px;
+        width: 300px;
+        margin-right: 0;
+    }
 }
 
 @media (max-width: 767px) {
@@ -819,11 +848,23 @@ body {
         height: 1080px;
         background-size: 90% auto;
     }
+
+    .about-title {
+        margin: 0 0 4.9rem;
+    }
+
+    .about-section {
+        padding-top: 8.4rem;
+    }
 }
 
 @media (max-width: 680px) {
     .start-screen-section {
         height: 1000px;
+    }
+
+    .h2-title {
+        font-size: 5rem;
     }
 }
 
@@ -839,6 +880,15 @@ body {
     .start-screen-section {
         height: 850px;
         background-size: 80% auto;
+    }
+
+    .about-title {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .about-wrapper {
+        max-width: 100%;
     }
 }
 
@@ -901,6 +951,34 @@ body {
 
     .start-screen-section {
         background-size: 260px 271.77px;
+    }
+
+    .about-section {
+        width: 300px;
+        /* max-width: 300px; */
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .about-wrapper {
+        max-width: 300px;
+        margin-bottom: 8.4rem;
+    }
+
+    .img-pets {
+        height: 353.6px;
+        width: 260px;
+    }
+
+    .about-title {
+        max-width: 250px;
+    }
+
+    .text-about {
+        padding-left: 15px;
+        padding-right: 15px;
+        text-align: justify;
+        margin-block-start: 4.5rem;
     }
 }
 
