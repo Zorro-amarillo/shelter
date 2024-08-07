@@ -753,7 +753,6 @@ body {
     .help-card {
         width: 170px;
     }
-
 }
 
 @media (max-width: 1024px) {
@@ -811,6 +810,10 @@ body {
         background-size: 450px auto;
     }
 
+    .donation-img {
+        width: 40%;
+        height: auto;
+    }
 }
 
 @media (max-width: 768px) {
@@ -854,6 +857,16 @@ body {
         margin-bottom: 10rem;
     }
 
+    .donation-section {
+        width: 100%;
+        flex-direction: column;
+        row-gap: 60px;
+    }
+
+    .donation-img {
+        order: 1;
+        width: 71%;
+    }
 }
 
 @media (max-width: 767px) {
@@ -910,10 +923,6 @@ body {
     .start-screen-section {
         height: 1000px;
     }
-
-    .h2-title {
-        font-size: 5rem;
-    }
 }
 
 @media (max-width: 576px) {
@@ -936,6 +945,17 @@ body {
     }
 
     .about-wrapper {
+        max-width: 100%;
+    }
+
+    .donation-img {
+        width: 100%;
+        /* height: auto; */
+        max-width: 100%;
+    }
+
+    .donation-wrapper,
+    .credit-card {
         max-width: 100%;
     }
 }
@@ -984,6 +1004,11 @@ body {
 
     .help-nav-list {
         column-gap: 20px;
+    }
+
+    .credit-card {
+        justify-content: space-around;
+        font-size: 18px;
     }
 }
 
@@ -1038,6 +1063,19 @@ body {
     .help-text {
         font-size: 15px;
     }
+
+    .credit-card {
+        font-size: 15px;
+    }
+
+    .donation-title {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .h2-title {
+        font-size: 30px;
+    }
 }
 
 @media (max-width: 320px) {
@@ -1080,6 +1118,42 @@ body {
         padding-right: 15px;
         text-align: justify;
         margin-block-start: 4.5rem;
+    }
+
+    .donation-section {
+        row-gap: 8.4rem;
+    }
+
+    .donation-wrapper {
+        align-items: center;
+    }
+
+    .donation-title {
+        max-width: 220px;
+        margin-bottom: 3px;
+    }
+
+    .donation-bank {
+        letter-spacing: normal;
+        margin-bottom: 4px;
+    }
+
+    .credit-card {
+        justify-content: space-between;
+        width: 281px;
+    }
+
+    .legal-info {
+        max-width: 280px;
+        text-align: justify;
+    }
+
+    .donation-img {
+        width: 87%;
+    }
+
+    .h2-title {
+        font-size: 5rem;
     }
 }
 
