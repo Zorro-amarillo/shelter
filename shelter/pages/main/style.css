@@ -575,7 +575,7 @@ body {
     padding-bottom: 60px;
     padding-left: 40px;
     background-image: url('../../assets/images/footer-puppy.png');
-    background-position: 940px 100%;
+    background-position: 96% 100%;
     background-repeat: no-repeat;
     display: flex;
     gap: 137px;
@@ -586,7 +586,7 @@ body {
     flex-direction: column;
 }
 
-.h2-title-white {
+.footer__main-title {
     font-family: 'Georgia';
     font-weight: 400;
     font-size: 35px;
@@ -753,6 +753,10 @@ body {
     .help-card {
         width: 170px;
     }
+
+    .footer-container {
+        column-gap: 7rem;
+    }
 }
 
 @media (max-width: 1024px) {
@@ -794,6 +798,47 @@ body {
     .pet-name {
         margin-bottom: 4rem;
     }
+
+    .footer-container {
+        justify-content: center;
+        column-gap: 51px;
+        height: 639px;
+        background-position: 50% 100%;
+        padding: 30px 30px 0;
+    }
+
+    .footer-contacts {
+        max-width: 291px;
+    }
+
+    .footer-content {
+        max-height: 234px;
+        row-gap: 40px;
+    }
+
+    .mail-wrap {
+        margin-top: 5px;
+        padding-left: 0;
+    }
+
+    .phone-wrap {
+        padding-left: 0;
+    }
+
+    .phone-link {
+        margin-bottom: 5px;
+        padding-left: 59px;
+        padding-top: 2px;
+    }
+
+    .footer-address {
+        row-gap: 33px;
+    }
+
+    .location-link {
+        padding-left: 38px;
+    }
+
 }
 
 @media (max-width: 960px) {
@@ -923,6 +968,43 @@ body {
     .start-screen-section {
         height: 1000px;
     }
+
+    .h2-title,
+    .footer__main-title {
+        font-size: 30px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        justify-content: start;
+        align-items: center;
+        gap: 33px;
+        height: 809px;
+        background-size: 35%;
+        padding: 30px 30px 0;
+    }
+
+    .footer__main-title {
+        text-align: center;
+    }
+
+    .footer-contacts,
+    .footer-address {
+        align-items: center;
+    }
+
+    .footer-address {
+        max-height: 222px;
+    }
+
+    /* .footer-address > .footer__main-title {
+        max-width: 270px;
+    } */
+
+    .location-wrap {
+        max-width: 100%;
+        /* margin-top: 6px; */
+    }
 }
 
 @media (max-width: 576px) {
@@ -957,6 +1039,10 @@ body {
     .donation-wrapper,
     .credit-card {
         max-width: 100%;
+    }
+
+    .footer-container {
+        background-size: 45%;
     }
 }
 
@@ -1009,6 +1095,10 @@ body {
     .credit-card {
         justify-content: space-around;
         font-size: 18px;
+    }
+
+    .footer-container {
+        background-size: 55%;
     }
 }
 
@@ -1075,6 +1165,10 @@ body {
 
     .h2-title {
         font-size: 30px;
+    }
+
+    .footer-container {
+        background-size: 65%;
     }
 }
 
@@ -1154,6 +1248,32 @@ body {
 
     .h2-title {
         font-size: 5rem;
+    }
+
+    .footer-container {
+        background-size: 82%;
+        padding: 30px 10px 0;
+    }
+
+    .footer__main-title {
+        font-size: 25px;
+    }
+
+    .footer-contacts {
+        margin-bottom: 1px;
+        padding-left: 1px;
+    }
+
+    .mail-wrap {
+        margin-top: 2px;
+    }
+
+    .footer-address > .footer__main-title {
+        max-width: 270px;
+    }
+
+    .location-wrap {
+        margin-top: 6px;
     }
 }
 
