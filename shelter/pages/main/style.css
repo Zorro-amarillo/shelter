@@ -914,7 +914,7 @@ body {
     }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
     .nav {
         display: none;
     }
