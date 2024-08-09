@@ -9,6 +9,7 @@
 }
 
 .header-container {
+    width: 100%;
     background: none;
     padding-top: 30px;
     padding-bottom: 30px;
@@ -64,6 +65,7 @@
     display: flex;
     justify-content: center;
     gap: 20px;
+    font-size: 20px;
 }
 
 .btn-paginator-inactive {
@@ -89,3 +91,115 @@
 }
 
 /* Header styles end */
+
+/* Media queries start */
+
+@media (max-width: 1200px) {
+    .pets-section .cards-container {
+        justify-content: space-evenly;
+        column-gap: 40px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .cards-container {
+        justify-content: center;
+        column-gap: 40px;
+        row-gap: 27px;
+        margin-bottom: 40px;
+    }
+
+    .pets-section {
+        padding-bottom: 74px;
+    }
+
+    .pet-card:nth-child(2) {
+        margin-right: 0;
+    }
+
+    .pets-page.pets-title {
+        margin-bottom: 30px;
+    }
+
+    .pet-card:nth-child(4) {
+        display: flex;
+    }
+
+    .pet-card:nth-child(7),
+    .pet-card:last-child {
+        display: none;
+    }
+
+    .pets-footer .footer-container {
+        padding-top: 30px;
+    }
+
+    .pets-nav__burger-line {
+        background-color: #000000;
+    }
+
+    .pets-page.pets-title {
+        max-width: 100%;
+    }
+
+    .pets-main .pet-card {
+        max-width: 270px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pets-section .cards-container {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .pets-section .pet-card:nth-child(3) {
+        display: flex;
+    }
+}
+
+@media (max-width: 480px) {
+    .pets-main .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .pets-main .pets-navigation {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 320px) {
+    .pet-card:nth-child(3) {
+        display: flex;
+    }
+
+    .pet-card:nth-child(4),
+    .pet-card:nth-child(5),
+    .pet-card:nth-child(6),
+    .pet-card:nth-child(7),
+    .pet-card:last-child {
+        display: none;
+    }
+
+    .pets-page.pets-title {
+        margin-bottom: 42px;
+    }
+
+    .pets-main .pet-card {
+        margin-bottom: 0;
+    }
+
+    .cards-container {
+        row-gap: 29px;
+        margin-bottom: 43px;
+    }
+
+
+    .pets-main .pets-section {
+        padding-bottom: 42px;
+    }
+}
+
+/* Media queries end */

@@ -41,6 +41,7 @@
 
 html {
     scroll-behavior: smooth;
+    font-size: 62.5%;
 }
 
 body {
@@ -67,7 +68,7 @@ body {
 }
 
 .container {
-    width: 1280px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 40px;
 }
@@ -159,7 +160,6 @@ body {
 
 .nav-list {
     display: flex;
-    width: 443px;
     list-style: none;
     gap: 35px;
     margin-left: auto;
@@ -203,6 +203,10 @@ body {
 
 .nav-link.active:hover {
     cursor: default;
+}
+
+.nav__burger-icon {
+    display: none;
 }
 
 /* Header styles end */
@@ -571,7 +575,7 @@ body {
     padding-bottom: 60px;
     padding-left: 40px;
     background-image: url('../../assets/images/footer-puppy.png');
-    background-position: 940px 100%;
+    background-position: 96% 100%;
     background-repeat: no-repeat;
     display: flex;
     gap: 137px;
@@ -582,7 +586,7 @@ body {
     flex-direction: column;
 }
 
-.h2-title-white {
+.footer__main-title {
     font-family: 'Georgia';
     font-weight: 400;
     font-size: 35px;
@@ -719,3 +723,552 @@ body {
 }
 
 /* Footer styles end */
+
+/* Media queries start */
+
+@media (max-width: 1200px) {
+    .start-screen-section {
+        background-size: 500px auto;
+        padding-top: 140px;
+    }
+
+    .about-section {
+        justify-content: center;
+        gap: 6rem;
+        padding: 8.4rem 0 100px;
+    }
+
+    .img-pets {
+        margin-right: 0;
+    }
+
+    .help-nav-list {
+        max-height: fit-content;
+    }
+
+    .help-nav-list {
+        column-gap: 7.5rem;
+    }
+
+    .help-card {
+        width: 170px;
+    }
+
+    .footer-container {
+        column-gap: 7rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    html {
+        font-size: 60%; // 9.6px
+    }
+
+    .container {
+        max-width: 1024px;
+        padding: 0 3.75rem;
+    }
+
+    .header-container {
+        padding-top: 30px;
+    }
+
+    .start-screen-section {
+        padding-top: 100px;
+    }
+
+    .img-pets {
+        height: 408px;
+        width: 300px;
+        margin-right: 0;
+    }
+
+    .pet-card:nth-child(2) {
+        margin-right: 3.75rem;
+    }
+
+    .pet-card:nth-child(4) {
+        display: none;
+    }
+
+    .pets-title {
+        margin-bottom: 0;
+    }
+
+    .pet-name {
+        margin-bottom: 4rem;
+    }
+
+    .footer-container {
+        justify-content: center;
+        column-gap: 51px;
+        height: 639px;
+        background-position: 50% 100%;
+        padding: 30px 30px 0;
+    }
+
+    .footer-contacts {
+        max-width: 291px;
+    }
+
+    .footer-content {
+        max-height: 234px;
+        row-gap: 40px;
+    }
+
+    .mail-wrap {
+        margin-top: 5px;
+        padding-left: 0;
+    }
+
+    .phone-wrap {
+        padding-left: 0;
+    }
+
+    .phone-link {
+        margin-bottom: 5px;
+        padding-left: 59px;
+        padding-top: 2px;
+    }
+
+    .footer-address {
+        row-gap: 33px;
+    }
+
+    .location-link {
+        padding-left: 38px;
+    }
+
+}
+
+@media (max-width: 960px) {
+    html {
+        font-size: 56.25%; // 9px
+    }
+
+    .container {
+        max-width: 960px;
+    }
+
+    .start-screen-section {
+        padding-top: 60px;
+        background-size: 450px auto;
+    }
+
+    .donation-img {
+        width: 40%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 50%; // 8px
+    }
+
+    .container {
+        max-width: 768px;
+    }
+
+    .start-screen-section {
+        height: 1075px;
+        background-size: 569px 593px;
+    }
+
+    .start-screen-wrapper {
+        margin: 0 auto;
+    }
+
+    .start-screen-wrapper .button {
+        display: block;
+        margin: 0 auto;
+    }
+
+    .wrap-with-pattern_top {
+        background-size: 120px auto, auto 1165px, cover;
+    }
+
+    .about-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding-top: 8.125rem;
+        padding-bottom: 100px;
+    }
+
+    .about-wrapper {
+        order: -1;
+        width: 437px;
+        margin-bottom: 10rem;
+    }
+
+    .donation-section {
+        width: 100%;
+        flex-direction: column;
+        row-gap: 60px;
+    }
+
+    .donation-img {
+        order: 1;
+        width: 71%;
+    }
+}
+
+@media (max-width: 767px) {
+    .nav {
+        display: none;
+    }
+
+    .nav__burger-icon {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 22px;
+        margin-top: 19px;
+    }
+
+    .nav__burger-line {
+        width: 100%;
+        height: 2px;
+        background-color: var(--color-main);
+    }
+
+    .section {
+        padding: 8.4rem 0;
+    }
+
+    .start-screen-section {
+        height: 1080px;
+        background-size: 90% auto;
+    }
+
+    .about-title {
+        margin: 0 0 4.9rem;
+    }
+
+    .about-wrapper {
+        margin-bottom: 8.4rem;
+    }
+
+    .pet-card:nth-child(2) {
+        margin-right: 0;
+    }
+
+    .pet-card:nth-child(3) {
+        display: none;
+    }
+
+    .help-title {
+        margin-bottom: 8.4rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .start-screen-section {
+        height: 1000px;
+    }
+
+    .h2-title,
+    .footer__main-title {
+        font-size: 30px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        justify-content: start;
+        align-items: center;
+        gap: 33px;
+        height: 809px;
+        background-size: 35%;
+        padding: 30px 30px 0;
+    }
+
+    .footer__main-title {
+        text-align: center;
+    }
+
+    .footer-contacts,
+    .footer-address {
+        align-items: center;
+    }
+
+    .footer-address {
+        max-height: 222px;
+    }
+
+    .location-wrap {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    html {
+        font-size: 47.5%; // 7.6px
+    }
+
+    .container {
+        max-width: 576px;
+    }
+
+    .start-screen-section {
+        height: 850px;
+        background-size: 80% auto;
+    }
+
+    .about-title {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .about-wrapper {
+        max-width: 100%;
+    }
+
+    .donation-img {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .donation-wrapper,
+    .credit-card {
+        max-width: 100%;
+    }
+
+    .footer-container {
+        background-size: 45%;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 43.75%; // 7px
+    }
+
+    .container {
+        max-width: 480px;
+    }
+
+    .start-screen-section {
+        height: 860px;
+        background-size: 100% auto;
+    }
+
+    .pet-card {
+        order: -1;
+        width: 100%;
+        margin-bottom: 4rem;
+    }
+
+    .pets-slider {
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 8.4rem 0;
+    }
+
+    .pets-slider > .arrow:first-child {
+        margin-right: 8rem;
+    }
+
+    .pets-slider > .arrow:last-child {
+        margin-left: 8rem;
+    }
+
+    .pet-name {
+        margin-bottom: 6rem;
+    }
+
+    .pets-all-button {
+        margin-top: 0;
+    }
+
+    .help-nav-list {
+        column-gap: 20px;
+    }
+
+    .credit-card {
+        justify-content: space-around;
+        font-size: 18px;
+    }
+
+    .footer-container {
+        background-size: 55%;
+    }
+}
+
+@media (max-width: 380px) {
+    html {
+        font-size: 37.5% // 6px
+    }
+
+    .container {
+        max-width: 380px;
+    }
+
+    .start-screen-section {
+        height: 733px;
+        background-size: 75% auto;
+        padding-top: 60px;
+    }
+
+    .h1-title {
+        max-width: 250px;
+        margin: 0 auto 42px;
+        text-align: center;
+        letter-spacing: 0.06em;
+        font-size: 5rem;
+    }
+
+    .start-screen-text {
+        text-align: center;
+    }
+
+    .help-title {
+        max-width: 225px;
+    }
+
+    .help-nav-list {
+        justify-content: space-between;
+        max-width: calc(100vw - 6rem);
+        row-gap: 6rem;
+        column-gap: 0;
+    }
+
+    .help-card {
+        width: 130px;
+        height: auto;
+        row-gap: 20px;
+    }
+
+    .help-icon {
+        height: 50px;
+    }
+
+    .help-text {
+        font-size: 15px;
+    }
+
+    .credit-card {
+        font-size: 15px;
+    }
+
+    .donation-title {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .h2-title {
+        font-size: 30px;
+    }
+
+    .footer-container {
+        background-size: 65%;
+    }
+}
+
+@media (max-width: 320px) {
+    html {
+        font-size: 31.25%; // 5px
+    }
+
+    .container {
+        max-width: 320px;
+        padding: 0 2rem;
+    }
+
+    .header-container {
+        padding: 30px 4rem 0;
+    }
+
+    .start-screen-section {
+        background-size: 260px 271.77px;
+    }
+
+    .about-section {
+        width: 300px;
+    }
+
+    .about-wrapper {
+        max-width: 300px;
+    }
+
+    .img-pets {
+        height: 353.6px;
+        width: 260px;
+    }
+
+    .about-title {
+        max-width: 250px;
+    }
+
+    .text-about {
+        padding-left: 15px;
+        padding-right: 15px;
+        text-align: justify;
+        margin-block-start: 4.5rem;
+    }
+
+    .donation-section {
+        row-gap: 8.4rem;
+    }
+
+    .donation-wrapper {
+        align-items: center;
+    }
+
+    .donation-title {
+        max-width: 220px;
+        margin-bottom: 3px;
+    }
+
+    .donation-bank {
+        letter-spacing: normal;
+        margin-bottom: 4px;
+    }
+
+    .credit-card {
+        justify-content: space-between;
+        width: 281px;
+    }
+
+    .legal-info {
+        max-width: 280px;
+        text-align: justify;
+    }
+
+    .donation-img {
+        width: 87%;
+    }
+
+    .h2-title {
+        font-size: 5rem;
+    }
+
+    .footer-container {
+        background-size: 82%;
+        padding: 30px 10px 0;
+    }
+
+    .footer__main-title {
+        font-size: 25px;
+    }
+
+    .footer-contacts {
+        margin-bottom: 1px;
+        padding-left: 1px;
+    }
+
+    .mail-wrap {
+        margin-top: 2px;
+    }
+
+    .footer-address > .footer__main-title {
+        max-width: 270px;
+    }
+
+    .location-wrap {
+        margin-top: 6px;
+    }
+}
+
+/* Media queries end */
