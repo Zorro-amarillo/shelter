@@ -92,6 +92,8 @@
 
 /* Header styles end */
 
+/* Media queries start */
+
 @media (max-width: 1200px) {
     .pets-section .cards-container {
         justify-content: space-evenly;
@@ -199,3 +201,5 @@
         padding-bottom: 42px;
     }
 }
+
+/* Media queries end */

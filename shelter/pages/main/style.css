@@ -997,13 +997,8 @@ body {
         max-height: 222px;
     }
 
-    /* .footer-address > .footer__main-title {
-        max-width: 270px;
-    } */
-
     .location-wrap {
         max-width: 100%;
-        /* margin-top: 6px; */
     }
 }
 
@@ -1032,7 +1027,6 @@ body {
 
     .donation-img {
         width: 100%;
-        /* height: auto; */
         max-width: 100%;
     }
 
