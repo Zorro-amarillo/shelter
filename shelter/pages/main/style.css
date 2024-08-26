@@ -915,17 +915,84 @@ body {
 }
 
 @media (width < 768px) {
-    .nav {
+    .main-header {
+        position: relative;
+        overflow-x: hidden;
+        overflow-y: hidden;
+    }
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .modal-bg {
+        position: absolute;
+        top: 0;
         display: none;
+        width: 100vw;
+        height: 100vh;
+        box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+        background: rgba(41, 41, 41, 0.6);
+        z-index: 1;
+        opacity: 0;
+        transition: .7s;
+    }
+
+    .nav {
+        position: absolute;
+        top: 0;
+        right: -320px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-content: center;
+        width: 320px;
+        height: 100vh;
+        background-color: var(--color-black);
+        margin-top: 0;
+        overflow-y: hidden;
+        z-index: 2;
+        transition: .7s;
+    }
+
+    .nav_open {
+        right: 0;
+        transition: 1s;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .nav-link {
+        font-size: 32px;
+    }
+
+    .nav-link.active::after {
+        bottom: -9px;
     }
 
     .nav__burger-icon {
+        position: absolute;
+        top: 49px;
+        right: 30px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         width: 30px;
         height: 22px;
-        margin-top: 19px;
+        margin-top: 0;
+        transition: .5s;
+        z-index: 2;
+    }
+
+    .nav__burger-icon_active {
+        margin-top: 0;
+        transform: rotate(90deg);
+        transition: .5s;
     }
 
     .nav__burger-line {
@@ -1105,6 +1172,10 @@ body {
         max-width: 380px;
     }
 
+    .nav__burger-icon {
+        right: 20px;
+    }
+
     .start-screen-section {
         height: 733px;
         background-size: 75% auto;
@@ -1178,6 +1249,10 @@ body {
 
     .header-container {
         padding: 30px 4rem 0;
+    }
+
+    .nav__burger-icon {
+        right: 20px;
     }
 
     .start-screen-section {
