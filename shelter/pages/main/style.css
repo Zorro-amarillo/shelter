@@ -749,7 +749,8 @@ body {
     flex-shrink: 0;
     width: 500px;
     height: fit-content;
-    border-radius: 9px;
+    border-top-left-radius: 9px;
+    border-bottom-left-radius: 9px;
     overflow: hidden;
 }
 
