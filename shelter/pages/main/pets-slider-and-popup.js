@@ -200,7 +200,7 @@ function getClickedCard(name) {
     return clickedData;
 }
 
-function clearModal() {
+export function clearModal() {
     modalBg.innerHTML = '';
 }
 

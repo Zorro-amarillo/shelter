@@ -1,5 +1,7 @@
 'use strict';
 
+import { clearModal } from './pets-slider-and-popup.js';
+
 // Self-evaluation
 
 // console.log(`Оценка работы - 100 баллов.
@@ -93,6 +95,7 @@ function createModalBg() {
 createModalBg();
 
 export function showModalBg() {
+    clearModal();
     document.body.style.position = 'static';
     modalBg.style.display = 'flex';
     modalBg.style.transition = '.7s';
