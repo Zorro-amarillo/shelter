@@ -1,0 +1,273 @@
+'use strict';
+
+import { modalBg, showModalBg } from './script.js';
+
+const petsSliderWrap = document.querySelector('.pets-slider__wrap'),
+    petsArrowNext = document.querySelector('.arrow_next'),
+    petsArrowPrev = document.querySelector('.arrow_prev');
+let petCard,
+    petCardInner,
+    petImg,
+    petName,
+    petBtn,
+    randomArr,
+    allIndexes,
+    petIndex,
+    petsNumber,
+    clickedData,
+    imgWrap;
+
+// Main Page - Slider-Carousel
+
+const src = '../../data/pets.json';
+let data;
+
+async function getData() {
+    const res = await fetch(src);
+    data = await res.json();
+
+    return data;
+}
+
+petIndex = 0;
+
+getData().then(() => {
+    randomizeArr(data);
+    clearPetSlider();
+    createPetCards(data, randomArr);
+    checkScreenWidth();
+    slidePetCards(petIndex);
+    changeCardClass(petIndex);
+});
+
+function randomizeArr(arr) {
+    allIndexes = [];
+
+    for (let i = 0; i < arr.length; i++) {
+        allIndexes.push(i);
+    }
+
+    randomArr = allIndexes.sort((a, b) => 0.5 - Math.random());
+    console.log('Random Pets:', randomArr);
+
+    return randomArr;
+}
+
+function clearPetSlider() {
+    petsSliderWrap.innerHTML = '';
+}
+
+function createPetCards(objData, randomIndexes) {
+    randomIndexes.forEach(index => {
+        showPetSlide(objData[index]);
+    });
+}
+
+function showPetSlide(pet) {
+    petCard = document.createElement('div');
+    petCard.classList.add('pet-card');
+    petCard.setAttribute('data-pet', pet['name']);
+    petsSliderWrap.append(petCard);
+
+    petImg = document.createElement('img');
+    petImg.classList.add('pet-img');
+    petImg.src = pet['img'];
+    petName = document.createElement('p');
+    petName.classList.add('pet-name');
+    petName.innerText = pet['name'];
+    petBtn = document.createElement('button');
+    petBtn.classList.add('button-transparent');
+    petBtn.innerText = 'Learn more';
+    petCard.append(petImg, petName, petBtn);
+}
+
+let turn,
+    transformation = 0,
+    offset = 0;
+
+function checkScreenWidth() {
+    if (screen.width > 1080) {
+        petsNumber = 3;
+
+        if (screen.width > 1080 && screen.width < 1160) {
+            turn = -100;
+        } else if (screen.width > 1159 && screen.width < 1200) {
+            turn = -105;
+        } else {
+            turn = -109.3;
+        }
+
+    } else if (screen.width < 1081 && screen.width > 767 ) {
+        petsNumber = 2;
+        turn = -107;
+    } else if (screen.width < 768) {
+        petsNumber = 1;
+        turn = -100;
+    }
+
+    // console.log(petsNumber, turn);
+    return (petsNumber, turn);
+}
+
+function slidePetCards(offset) {
+    transformation += offset;
+
+    if (transformation < turn) {
+        transformation = 0;
+
+        getData().then(() => {
+            randomizeArr(data);
+            clearPetSlider();
+            createPetCards(data, randomArr);
+            changeCardClass(petIndex);
+        });
+    } else if (transformation > 0) {
+        transformation = turn;
+
+        getData().then(() => {
+            randomizeArr(data);
+            clearPetSlider();
+            createPetCards(data, randomArr);
+            changeCardClass(petIndex);
+        });
+    };
+
+    petsSliderWrap.style.transform = `translate(${transformation}%)`;
+    petsSliderWrap.style.transition = 'transform .7s';
+}
+
+petsArrowNext.addEventListener('click', () => {
+    slidePetCards(turn);
+
+    petIndex += petsNumber;
+    if (petIndex > petsNumber) {
+        petIndex = 0;
+    }
+
+    getData().then(changeCardClass(petIndex));
+});
+
+petsArrowPrev.addEventListener('click', () => {
+    slidePetCards(-turn);
+
+    petIndex -= petsNumber;
+    if (petIndex < 0) {
+        petIndex = petsNumber;
+    }
+
+    getData().then(changeCardClass(petIndex));
+});
+
+function changeCardClass(index) {
+    [...petsSliderWrap.children].forEach(item => {
+        item.classList.remove('pet-card_active');
+    });
+
+    for (let i = index; i < index + petsNumber; i++) {
+        [...petsSliderWrap.children][i].classList.add('pet-card_active');
+    }
+}
+
+window.addEventListener('resize', () => {
+    petIndex = 0;
+    transformation = 0;
+
+    getData().then(() => {
+        clearPetSlider();
+        createPetCards(data, randomArr);
+        checkScreenWidth();
+        slidePetCards(petIndex);
+        changeCardClass(petIndex);
+    });
+});
+
+// Pets pop-up
+
+petsSliderWrap.addEventListener('click', (e) => {
+
+    if (e.target.closest('.pet-card')) {
+        const clickedPet = e.target.closest('.pet-card').getAttribute('data-pet');
+
+        getClickedCard(clickedPet);
+        openPetPopup(clickedData);
+    }
+});
+
+function getClickedCard(name) {
+    clickedData = data.find(card => card.name === name);
+    openPetPopup(clickedData);
+
+    return clickedData;
+}
+
+function clearModal() {
+    modalBg.innerHTML = '';
+}
+
+function openPetPopup(obj) {
+    showModalBg();
+    clearModal();
+    document.body.style.overflow = 'hidden';
+
+    petCard = document.createElement('div');
+    petCard.classList.add('pet-card', 'popup__pet-card');
+    modalBg.append(petCard);
+
+    imgWrap = document.createElement('div');
+    imgWrap.classList.add('popup__img-wrap');
+    petCard.append(imgWrap);
+
+    petCardInner = document.createElement('div');
+    petCardInner.classList.add('popup__inner');
+    petCard.append(petCardInner);
+
+    petImg = document.createElement('img');
+    petImg.classList.add('pet-img', 'popup__pet-img');
+    petImg.src = obj['img'];
+    imgWrap.append(petImg);
+
+    petName = document.createElement('h3');
+    petName.classList.add('pet-name', 'popup__pet-name');
+    petName.innerText = obj['name'];
+    const petType = document.createElement('h4');
+    petType.classList.add('popup__pet-type');
+    petType.textContent = obj['type'] + ' - ' + obj['breed'];
+    const petDescription = document.createElement('p');
+    petDescription.classList.add('popup__pet-description');
+    petDescription.innerText = obj['description'];
+    const petProperties = document.createElement('ul');
+    petProperties.classList.add('popup__pet-properties');
+    petCardInner.append(petName, petType, petDescription, petProperties);
+
+    for (let i = 5; i < Object.keys(obj).length; i++) {
+        const firstLetter = Object.keys(obj)[i][0];
+        const newKey = Object.keys(obj)[i].replace(firstLetter, firstLetter.toUpperCase());
+        const petProperty = document.createElement('li');
+        petProperty.classList.add('popup__pet-property-item');
+        petProperties.append(petProperty);
+
+        let petPropValue;
+
+        if (typeof Object.values(obj)[i] === 'string') {
+            petPropValue = Object.values(obj)[i];
+        } else if (Array.isArray(Object.values(obj)[i])) {
+            petPropValue = Object.values(obj)[i].join(', ');
+        }
+
+        petProperty.innerHTML = `<b>${newKey}:</b>&nbsp${petPropValue}`;
+    };
+
+    showCloseBtn();
+}
+
+function showCloseBtn() {
+    const popupCloseBtn = document.createElement('div');
+    popupCloseBtn.classList.add('popup__close-btn');
+    petCard.prepend(popupCloseBtn);
+
+    for (let i = 1; i <= 2; i++) {
+        const btnCloseLine = document.createElement('div');
+        btnCloseLine.classList.add('close-btn__line');
+        popupCloseBtn.append(btnCloseLine);
+    }
+}
