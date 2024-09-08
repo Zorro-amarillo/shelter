@@ -1,3 +1,5 @@
+import { modalBg, showModalBg } from '../main/script.js';
+
 'use strict';
 
 // Variables
@@ -18,10 +20,11 @@ let mainArr = [],
     pageNum = 1,
     pages,
     subArray,
-    allIndexes = [],
-    petsPerPage;
-
-let random;
+    petsPerPage,
+    clickedData,
+    imgWrap,
+    petCardInner,
+    clickedPet;
 
 // Count Pages
 
@@ -99,6 +102,7 @@ getData().then(() => {
 });
 
 function createPetCards(page) {
+    // console.log(allArrays);
     allArrays[page - 1].forEach(index => {
         showPetCards(data[index]);
     });
@@ -204,3 +208,92 @@ window.addEventListener('resize', () => {
         createPetCards(pageNum);
     });
 });
+
+// Pets pop-up
+
+cardsContainer.addEventListener('click', (e) => {
+    if (e.target.closest('.card')) {
+        clickedPet = e.target.closest('.card').getAttribute('data-pet');
+        console.log(clickedPet);
+
+        getClickedCard();
+        openPetPopup();
+    }
+});
+
+function getClickedCard() {
+    clickedData = data.find(card => card.name === clickedPet);
+    console.log(clickedData);
+
+    // openPetPopup(clickedData);
+
+    return clickedData;
+}
+
+function openPetPopup() {
+    showModalBg();
+    modalBg.innerHTML = '';
+    document.body.style.overflow = 'hidden';
+
+    petCard = document.createElement('div');
+    petCard.classList.add('pet-card', 'popup__pet-card');
+    modalBg.append(petCard);
+
+    imgWrap = document.createElement('div');
+    imgWrap.classList.add('popup__img-wrap');
+    petCard.append(imgWrap);
+
+    petCardInner = document.createElement('div');
+    petCardInner.classList.add('popup__inner');
+    petCard.append(petCardInner);
+
+    petImg = document.createElement('img');
+    petImg.classList.add('pet-img', 'popup__pet-img');
+    petImg.src = clickedData['img'];
+    imgWrap.append(petImg);
+
+    petName = document.createElement('h3');
+    petName.classList.add('pet-name', 'popup__pet-name');
+    petName.innerText = clickedData['name'];
+    const petType = document.createElement('h4');
+    petType.classList.add('popup__pet-type');
+    petType.textContent = clickedData['type'] + ' - ' + clickedData['breed'];
+    const petDescription = document.createElement('p');
+    petDescription.classList.add('popup__pet-description');
+    petDescription.innerText = clickedData['description'];
+    const petProperties = document.createElement('ul');
+    petProperties.classList.add('popup__pet-properties');
+    petCardInner.append(petName, petType, petDescription, petProperties);
+
+    for (let i = 5; i < Object.keys(clickedData).length; i++) {
+        const firstLetter = Object.keys(clickedData)[i][0];
+        const newKey = Object.keys(clickedData)[i].replace(firstLetter, firstLetter.toUpperCase());
+        const petProperty = document.createElement('li');
+        petProperty.classList.add('popup__pet-property-item');
+        petProperties.append(petProperty);
+
+        let petPropValue;
+
+        if (typeof Object.values(clickedData)[i] === 'string') {
+            petPropValue = Object.values(clickedData)[i];
+        } else if (Array.isArray(Object.values(clickedData)[i])) {
+            petPropValue = Object.values(clickedData)[i].join(', ');
+        }
+
+        petProperty.innerHTML = `<b>${newKey}:</b>&nbsp${petPropValue}`;
+    };
+
+    showCloseBtn();
+}
+
+function showCloseBtn() {
+    const popupCloseBtn = document.createElement('div');
+    popupCloseBtn.classList.add('popup__close-btn');
+    petCard.prepend(popupCloseBtn);
+
+    for (let i = 1; i <= 2; i++) {
+        const btnCloseLine = document.createElement('div');
+        btnCloseLine.classList.add('close-btn__line');
+        popupCloseBtn.append(btnCloseLine);
+    }
+}

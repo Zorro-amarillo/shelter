@@ -156,11 +156,6 @@
         display: flex;
     }
 
-    .pet-card:nth-child(7),
-    .pet-card:last-child {
-        display: none;
-    }
-
     .pets-footer .footer-container {
         padding-top: 30px;
     }
@@ -204,14 +199,6 @@
 @media (max-width: 320px) {
     .pet-card:nth-child(3) {
         display: flex;
-    }
-
-    .pet-card:nth-child(4),
-    .pet-card:nth-child(5),
-    .pet-card:nth-child(6),
-    .pet-card:nth-child(7),
-    .pet-card:last-child {
-        display: none;
     }
 
     .pets-page.pets-title {
