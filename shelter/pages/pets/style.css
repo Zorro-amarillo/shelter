@@ -47,6 +47,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.card:hover {
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 35px 14px rgba(13, 13, 13, 0.04);
+    cursor: pointer;
+}
+
+.card:hover .button-transparent {
+    background: var(--color-main-light);
+    border: 2px solid var(--color-main-light);
 }
 
 .pets-section .pet-card {
