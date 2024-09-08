@@ -102,7 +102,7 @@ getData().then(() => {
 });
 
 function createPetCards(page) {
-    // console.log(allArrays);
+    console.log(allArrays);
     allArrays[page - 1].forEach(index => {
         showPetCards(data[index]);
     });
@@ -203,6 +203,12 @@ function changePageClass() {
 window.addEventListener('resize', () => {
     getData().then(() => {
         countPages();
+        getSubArrays();
+
+        if (pageNum > pages) {
+            pageNum = pages;
+            showPageNum();
+        };
 
         cardsContainer.innerHTML = '';
         createPetCards(pageNum);
