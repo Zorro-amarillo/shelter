@@ -1232,10 +1232,6 @@ body {
         margin-right: 0;
     }
 
-    .pet-card:nth-child(3) {
-        display: none;
-    }
-
     .help-title {
         margin-bottom: 8.4rem;
     }

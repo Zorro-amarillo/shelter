@@ -11,13 +11,19 @@ let petCard,
     petName,
     petBtn,
     randomArr,
-    allIndexes,
     petIndex,
     petsNumber,
     clickedData,
-    imgWrap;
+    imgWrap,
+    mainArr = [],
+    pages,
+    pageNum,
+    petsPerPage,
+    allArrays = [],
+    subArray;
 
 // Main Page - Slider-Carousel
+// Get Data
 
 const src = '../../data/pets.json';
 let data;
@@ -30,28 +36,70 @@ async function getData() {
 };
 
 petIndex = 0;
+pageNum = 1;
+
+// Count Pages
+
+function countPages() {
+    if (screen.width < 769 && screen.width > 320) {
+        pages = 24;
+    } else if (screen.width < 321) {
+        pages = 48;
+    } else {
+        pages = 16;
+    }
+
+    petsPerPage = mainArr.length / pages;
+    // console.log('Pages:', pages);
+    // console.log('Pets per page', petsPerPage);
+    return petsPerPage;
+}
+
+// Get Arrays of Indexes
+
+for (let i = 1; i <= 6; i++) {
+    getData().then(() => {
+        getMainArr();
+    });
+}
 
 getData().then(() => {
-    randomizeArr(data);
+    countPages();
+    getSubArrays();
     clearPetSlider();
-    createPetCards(data, randomArr);
+    createPetCards();
     checkScreenWidth();
     slidePetCards(petIndex);
     changeCardClass(petIndex);
 });
 
-function randomizeArr(arr) {
-    allIndexes = [];
-
-    for (let i = 0; i < arr.length; i++) {
-        allIndexes.push(i);
+function getMainArr() {
+    for (let i = 0; i < data.length; i++) {
+        mainArr.push(i);
     }
 
-    randomArr = allIndexes.sort((a, b) => 0.5 - Math.random());
-    console.log('Random Pets:', randomArr);
-
-    return randomArr;
+    return mainArr;
 }
+
+function getSubArrays() {
+    allArrays = [];
+
+    for (let i = 0; i < mainArr.length; i += petsPerPage) {
+        subArray = [];
+
+        for (let j = 0; j < petsPerPage; j++) {
+            subArray.push(mainArr[i + j]);
+        }
+
+        randomArr = subArray.sort((a, b) => 0.5 - Math.random());
+
+        allArrays.push(randomArr);
+    }
+
+    return allArrays;
+}
+
+// Show Pets Slider
 
 function clearPetSlider() {
     if (petsSliderWrap) {
@@ -59,9 +107,12 @@ function clearPetSlider() {
     }
 }
 
-function createPetCards(objData, randomIndexes) {
-    randomIndexes.forEach(index => {
-        showPetSlide(objData[index]);
+function createPetCards() {
+    console.log(allArrays);
+    allArrays.forEach(item => {
+        item.forEach(index => {
+            showPetSlide(data[index]);
+        });
     });
 }
 
@@ -82,6 +133,8 @@ function showPetSlide(pet) {
     petBtn.innerText = 'Learn more';
     petCard.append(petImg, petName, petBtn);
 }
+
+// Change Slider
 
 let turn,
     transformation = 0,
@@ -107,32 +160,11 @@ function checkScreenWidth() {
         turn = -100;
     }
 
-    // console.log(petsNumber, turn);
     return (petsNumber, turn);
 }
 
 function slidePetCards(offset) {
     transformation += offset;
-
-    if (transformation < turn) {
-        transformation = 0;
-
-        getData().then(() => {
-            randomizeArr(data);
-            clearPetSlider();
-            createPetCards(data, randomArr);
-            changeCardClass(petIndex);
-        });
-    } else if (transformation > 0) {
-        transformation = turn;
-
-        getData().then(() => {
-            randomizeArr(data);
-            clearPetSlider();
-            createPetCards(data, randomArr);
-            changeCardClass(petIndex);
-        });
-    };
 
     petsSliderWrap.style.transform = `translate(${transformation}%)`;
     petsSliderWrap.style.transition = 'transform .7s';
@@ -143,11 +175,17 @@ if (petsArrowNext) {
         slidePetCards(turn);
 
         petIndex += petsNumber;
-        if (petIndex > petsNumber) {
-            petIndex = 0;
+        pageNum += 1;
+        console.log(petIndex);
+        console.log(pageNum);
+        getData().then(changeCardClass(petIndex));
+
+
+        if (pageNum > allArrays.length - 1) {
+            allArrays.push(...allArrays);
+            createPetCards();
         }
 
-        getData().then(changeCardClass(petIndex));
     });
 };
 
@@ -174,17 +212,22 @@ function changeCardClass(index) {
     }
 }
 
+// Resize Window
+
 window.addEventListener('resize', () => {
     petIndex = 0;
     transformation = 0;
 
     getData().then(() => {
+        countPages();
+        getSubArrays();
         clearPetSlider();
-        createPetCards(data, randomArr);
+        createPetCards();
         checkScreenWidth();
         slidePetCards(petIndex);
         changeCardClass(petIndex);
     });
+
 });
 
 // Pets pop-up
