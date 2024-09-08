@@ -209,6 +209,7 @@ window.addEventListener('resize', () => {
             pageNum = pages;
             showPageNum();
         };
+        changePageClass();
 
         cardsContainer.innerHTML = '';
         createPetCards(pageNum);
