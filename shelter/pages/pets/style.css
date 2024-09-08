@@ -76,7 +76,25 @@
     border-radius: 100px;
 }
 
+.btn-paginator-inactive:hover {
+    cursor: default;
+    border: 2px solid var(--color-dark-s);
+    color: var(--color-dark-s);
+    background: transparent;
+}
+
 .arrow.active {
+    background: #F1CDB3;
+    border: none;
+    cursor: default;
+}
+
+.page_active {
+    background: #F1CDB3;
+    border: none;
+}
+
+.page_active:hover {
     background: #F1CDB3;
     border: none;
     cursor: default;

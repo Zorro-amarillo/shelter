@@ -1,7 +1,5 @@
 'use strict';
 
-import { clearModal } from './pets-slider-and-popup.js';
-
 // Self-evaluation
 
 // console.log(`Оценка работы - 100 баллов.
@@ -31,7 +29,7 @@ const burgerIcon = document.querySelector('.nav__burger-icon'),
     nav = document.querySelector('.nav'),
     navList = document.querySelector('.nav-list'),
     mainHeader = document.querySelector('.main-header');
-export let modalBg;
+let modalBg;
 
 // Burger-menu
 
@@ -94,8 +92,9 @@ function createModalBg() {
 
 createModalBg();
 
-export function showModalBg() {
-    clearModal();
+function showModalBg() {
+    modalBg.innerHTML = '';
+
     document.body.style.position = 'static';
     modalBg.style.display = 'flex';
     modalBg.style.transition = '.7s';
@@ -122,3 +121,5 @@ modalBg.addEventListener('click', (e) => {
         document.body.style.overflow = '';
     }
 });
+
+export { modalBg, showModalBg };

@@ -27,7 +27,7 @@ async function getData() {
     data = await res.json();
 
     return data;
-}
+};
 
 petIndex = 0;
 
@@ -54,7 +54,9 @@ function randomizeArr(arr) {
 }
 
 function clearPetSlider() {
-    petsSliderWrap.innerHTML = '';
+    if (petsSliderWrap) {
+        petsSliderWrap.innerHTML = '';
+    }
 }
 
 function createPetCards(objData, randomIndexes) {
@@ -136,27 +138,31 @@ function slidePetCards(offset) {
     petsSliderWrap.style.transition = 'transform .7s';
 }
 
-petsArrowNext.addEventListener('click', () => {
-    slidePetCards(turn);
+if (petsArrowNext) {
+    petsArrowNext.addEventListener('click', () => {
+        slidePetCards(turn);
 
-    petIndex += petsNumber;
-    if (petIndex > petsNumber) {
-        petIndex = 0;
-    }
+        petIndex += petsNumber;
+        if (petIndex > petsNumber) {
+            petIndex = 0;
+        }
 
-    getData().then(changeCardClass(petIndex));
-});
+        getData().then(changeCardClass(petIndex));
+    });
+};
 
-petsArrowPrev.addEventListener('click', () => {
-    slidePetCards(-turn);
+if (petsArrowPrev) {
+    petsArrowPrev.addEventListener('click', () => {
+        slidePetCards(-turn);
 
-    petIndex -= petsNumber;
-    if (petIndex < 0) {
-        petIndex = petsNumber;
-    }
+        petIndex -= petsNumber;
+        if (petIndex < 0) {
+            petIndex = petsNumber;
+        }
 
-    getData().then(changeCardClass(petIndex));
-});
+        getData().then(changeCardClass(petIndex));
+    });
+};
 
 function changeCardClass(index) {
     [...petsSliderWrap.children].forEach(item => {
@@ -183,15 +189,17 @@ window.addEventListener('resize', () => {
 
 // Pets pop-up
 
-petsSliderWrap.addEventListener('click', (e) => {
+if (petsSliderWrap) {
+    petsSliderWrap.addEventListener('click', (e) => {
 
-    if (e.target.closest('.pet-card')) {
-        const clickedPet = e.target.closest('.pet-card').getAttribute('data-pet');
+        if (e.target.closest('.pet-card')) {
+            const clickedPet = e.target.closest('.pet-card').getAttribute('data-pet');
 
-        getClickedCard(clickedPet);
-        openPetPopup(clickedData);
-    }
-});
+            getClickedCard(clickedPet);
+            openPetPopup(clickedData);
+        }
+    });
+};
 
 function getClickedCard(name) {
     clickedData = data.find(card => card.name === name);
@@ -200,13 +208,9 @@ function getClickedCard(name) {
     return clickedData;
 }
 
-export function clearModal() {
-    modalBg.innerHTML = '';
-}
-
 function openPetPopup(obj) {
     showModalBg();
-    clearModal();
+    modalBg.innerHTML = '';
     document.body.style.overflow = 'hidden';
 
     petCard = document.createElement('div');
