@@ -102,7 +102,7 @@ getData().then(() => {
 });
 
 function createPetCards(page) {
-    console.log(allArrays);
+    // console.log(allArrays);
     allArrays[page - 1].forEach(index => {
         showPetCards(data[index]);
     });
@@ -221,7 +221,7 @@ window.addEventListener('resize', () => {
 cardsContainer.addEventListener('click', (e) => {
     if (e.target.closest('.card')) {
         clickedPet = e.target.closest('.card').getAttribute('data-pet');
-        console.log(clickedPet);
+        // console.log(clickedPet);
 
         getClickedCard();
         openPetPopup();
@@ -230,9 +230,7 @@ cardsContainer.addEventListener('click', (e) => {
 
 function getClickedCard() {
     clickedData = data.find(card => card.name === clickedPet);
-    console.log(clickedData);
-
-    // openPetPopup(clickedData);
+    // console.log(clickedData);
 
     return clickedData;
 }
