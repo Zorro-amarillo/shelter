@@ -20,7 +20,9 @@ let petCard,
     pageNum,
     petsPerPage,
     allArrays = [],
-    subArray;
+    subArray,
+    prevClick = 0,
+    nextClick = 0;
 
 // Main Page - Slider-Carousel
 // Get Data
@@ -50,8 +52,7 @@ function countPages() {
     }
 
     petsPerPage = mainArr.length / pages;
-    // console.log('Pages:', pages);
-    // console.log('Pets per page', petsPerPage);
+
     return petsPerPage;
 }
 
@@ -108,7 +109,7 @@ function clearPetSlider() {
 }
 
 function createPetCards() {
-    console.log(allArrays);
+    // console.log(allArrays);
     allArrays.forEach(item => {
         item.forEach(index => {
             showPetSlide(data[index]);
@@ -172,12 +173,18 @@ function slidePetCards(offset) {
 
 if (petsArrowNext) {
     petsArrowNext.addEventListener('click', () => {
+        nextClick++;
+
+        if (nextClick > 2) {
+            nextClick = 2;
+        }
+
         slidePetCards(turn);
 
         petIndex += petsNumber;
         pageNum += 1;
-        console.log(petIndex);
-        console.log(pageNum);
+        // console.log('petIndex', petIndex);
+        // console.log(pageNum);
         getData().then(changeCardClass(petIndex));
 
 
@@ -191,14 +198,32 @@ if (petsArrowNext) {
 
 if (petsArrowPrev) {
     petsArrowPrev.addEventListener('click', () => {
-        slidePetCards(-turn);
+        nextClick--;
 
-        petIndex -= petsNumber;
-        if (petIndex < 0) {
-            petIndex = petsNumber;
+        if (nextClick >= 1) {
+            slidePetCards(-turn);
+
+            petIndex -= petsNumber;
+            // console.log('petIndex', petIndex);
+
+            getData().then(changeCardClass(petIndex));
+        } else if (nextClick < 1) {
+            petIndex = 0;
+            transformation = 0;
+
+            getData().then(() => {
+                countPages();
+                getSubArrays();
+                clearPetSlider();
+                createPetCards();
+                checkScreenWidth();
+                slidePetCards(petIndex);
+                changeCardClass(petIndex);
+            });
+
+            nextClick = 1;
         }
 
-        getData().then(changeCardClass(petIndex));
     });
 };
 
