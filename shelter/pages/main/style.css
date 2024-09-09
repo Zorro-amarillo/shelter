@@ -327,9 +327,9 @@ body {
 .pets-slider__wrap {
     display: flex;
     justify-content: space-between;
-    max-width: 82%;
+    max-width: 990px;
     text-align: center;
-    gap: 8.8rem;
+    gap: 90px;
 }
 
 .pets-title {
@@ -875,9 +875,10 @@ body {
 
 /* Media queries start */
 
-@media (max-width: 1275px) {
+@media (width < 1280px) {
     .pets-slider__wrap {
-        gap: calc((100% - 810px) / 2);
+        max-width: 580px;
+        gap: 40px;
     }
 }
 
@@ -911,13 +912,6 @@ body {
 
     .footer-container {
         column-gap: 7rem;
-    }
-}
-
-@media (max-width: 1080px) {
-    .pets-slider__wrap {
-        max-width: 65%;
-        gap: calc((100% - 540px));
     }
 }
 
@@ -1044,10 +1038,6 @@ body {
         max-width: 960px;
     }
 
-    .pets-slider__wrap {
-        max-width: 78%;
-    }
-
     .start-screen-section {
         padding-top: 60px;
         background-size: 450px auto;
@@ -1098,10 +1088,6 @@ body {
         order: -1;
         width: 437px;
         margin-bottom: 10rem;
-    }
-
-    .pets-slider__wrap {
-        max-width: 82%;
     }
 
     .donation-section {

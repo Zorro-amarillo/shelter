@@ -21,7 +21,6 @@ let petCard,
     petsPerPage,
     allArrays = [],
     subArray,
-    prevClick = 0,
     nextClick = 0;
 
 // Main Page - Slider-Carousel
@@ -70,7 +69,7 @@ getData().then(() => {
     clearPetSlider();
     createPetCards();
     checkScreenWidth();
-    slidePetCards(petIndex);
+    slidePetCards();
     changeCardClass(petIndex);
 });
 
@@ -138,36 +137,27 @@ function showPetSlide(pet) {
 // Change Slider
 
 let turn,
-    transformation = 0,
-    offset = 0;
+    slideOffset = 0;
 
 function checkScreenWidth() {
-    if (screen.width > 1080) {
+    if (screen.width > 1279) {
         petsNumber = 3;
-
-        if (screen.width > 1080 && screen.width < 1160) {
-            turn = -100;
-        } else if (screen.width > 1159 && screen.width < 1200) {
-            turn = -105;
-        } else {
-            turn = -109.3;
-        }
-
-    } else if (screen.width < 1081 && screen.width > 767 ) {
+        turn = -1080;
+    } else if (screen.width > 767 && screen.width < 1280) {
         petsNumber = 2;
-        turn = -107;
+        turn = -620;
     } else if (screen.width < 768) {
         petsNumber = 1;
-        turn = -100;
+        turn = -270;
     }
 
     return (petsNumber, turn);
 }
 
-function slidePetCards(offset) {
-    transformation += offset;
+function slidePetCards(offset = 0) {
+    slideOffset += offset;
 
-    petsSliderWrap.style.transform = `translate(${transformation}%)`;
+    petsSliderWrap.style.transform = `translate(${slideOffset}px)`;
     petsSliderWrap.style.transition = 'transform .7s';
 }
 
@@ -209,7 +199,7 @@ if (petsArrowPrev) {
             getData().then(changeCardClass(petIndex));
         } else if (nextClick < 1) {
             petIndex = 0;
-            transformation = 0;
+            slideOffset = 0;
 
             getData().then(() => {
                 countPages();
@@ -217,7 +207,8 @@ if (petsArrowPrev) {
                 clearPetSlider();
                 createPetCards();
                 checkScreenWidth();
-                slidePetCards(petIndex);
+                // slidePetCards(petIndex);
+                slidePetCards();
                 changeCardClass(petIndex);
             });
 
@@ -241,7 +232,7 @@ function changeCardClass(index) {
 
 window.addEventListener('resize', () => {
     petIndex = 0;
-    transformation = 0;
+    slideOffset = 0;
 
     getData().then(() => {
         countPages();
@@ -249,7 +240,8 @@ window.addEventListener('resize', () => {
         clearPetSlider();
         createPetCards();
         checkScreenWidth();
-        slidePetCards(petIndex);
+        // slidePetCards(petIndex);
+        slidePetCards();
         changeCardClass(petIndex);
     });
 
