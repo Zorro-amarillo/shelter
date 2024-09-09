@@ -220,4 +220,19 @@
     }
 }
 
+@media (hover: none) {
+    .pets-header .nav-link:hover {
+        color: #545454;
+    }
+
+    .card:hover {
+        cursor: default;
+    }
+
+    .card:hover .button-transparent {
+        background: transparent;
+        border: 2px solid var(--color-main);
+    }
+}
+
 /* Media queries end */
