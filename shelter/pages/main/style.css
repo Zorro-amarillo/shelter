@@ -768,6 +768,7 @@ body {
 
 .popup__close-btn:hover {
     background-color: var(--color-main);
+    cursor: pointer;
 }
 
 .close-btn__line {
@@ -805,6 +806,10 @@ body {
     opacity: 1;
     transition: .3s;
     overflow: visible;
+}
+
+.popup__pet-card:hover {
+    cursor: default;
 }
 
 .popup__pet-img {
