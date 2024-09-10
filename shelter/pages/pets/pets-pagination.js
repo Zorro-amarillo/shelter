@@ -24,7 +24,14 @@ let mainArr = [],
     clickedData,
     imgWrap,
     petCardInner,
-    clickedPet;
+    clickedPet,
+    arr8Pets = [],
+    arr6Pets = [],
+    arr3Pets = [],
+    arrForPage,
+    arrFor1280px = [],
+    arrFor768px = [],
+    arrFor320px = [];
 
 // Count Pages
 
@@ -38,8 +45,7 @@ function countPages() {
     }
 
     petsPerPage = mainArr.length / pages;
-    // console.log('Pages:', pages);
-    // console.log('Pets per page', petsPerPage);
+
     return petsPerPage;
 }
 
@@ -71,39 +77,68 @@ function getMainArr() {
     return mainArr;
 }
 
-function getSubArrays() {
-    // console.log(mainArr);
-    allArrays = [];
+function randomSubArrays() {
+    arr8Pets = getAllArrays(8);
+    arr6Pets = getAllArrays(6);
+    arr3Pets = getAllArrays(3);
 
-    for (let i = 0; i < mainArr.length; i += petsPerPage) {
-        subArray = [];
+    function getAllArrays(num) {
+        allArrays = [];
 
-        for (let j = 0; j < petsPerPage; j++) {
-            subArray.push(mainArr[i + j]);
+        for (let i = 0; i < mainArr.length; i += num) {
+            subArray = [];
+
+            for (let j = 0; j < num; j++) {
+                subArray.push(mainArr[i + j]);
+            }
+
+            randomArr = subArray.sort((a, b) => 0.5 - Math.random());
+
+            allArrays.push(randomArr);
         }
 
-        randomArr = subArray.sort((a, b) => 0.5 - Math.random());
-
-        allArrays.push(randomArr);
+        return allArrays;
     }
 
-    // console.log('Pet arrays:', allArrays);
-    return allArrays;
+    return (arr8Pets, arr6Pets, arr3Pets);
+}
+
+function copySubArrays() {
+    arrFor1280px = [...arr8Pets];
+    arrFor768px = [...arr6Pets];
+    arrFor320px = [...arr3Pets];
+
+    return (arrFor1280px, arrFor768px, arrFor320px);
+}
+
+function getArrForPage(num) {
+    if (num === 8) {
+        arrForPage = arrFor1280px;
+    } else if (num === 6) {
+        arrForPage = arrFor768px;
+    } else if (num === 3) {
+        arrForPage = arrFor320px;
+    }
+
+    return (arrForPage);
 }
 
 // Show Pets
 
 getData().then(() => {
     countPages();
-    getSubArrays();
+    randomSubArrays();
+    copySubArrays();
+    getArrForPage(petsPerPage);
 
     cardsContainer.innerHTML = '';
-    createPetCards(pageNum);
+    createPetCards(arrForPage, pageNum);
+    showPageNum();
+    changePageClass();
 });
 
-function createPetCards(page) {
-    // console.log(allArrays);
-    allArrays[page - 1].forEach(index => {
+function createPetCards(arr, page) {
+    arr[page - 1].forEach(index => {
         showPetCards(data[index]);
     });
 }
@@ -126,9 +161,7 @@ function showPetCards(pet) {
     petCard.append(petImg, petName, petBtn);
 }
 
-// Show Page Number
-
-showPageNum();
+// Show Pagination
 
 function showPageNum() {
     page.innerText = pageNum;
@@ -140,7 +173,7 @@ pageFirst.addEventListener('click', () => {
     showPageNum(pageNum);
 
     cardsContainer.innerHTML = '';
-    createPetCards(pageNum);
+    createPetCards(arrForPage, pageNum);
 });
 
 pageLast.addEventListener('click', () => {
@@ -149,7 +182,7 @@ pageLast.addEventListener('click', () => {
     showPageNum();
 
     cardsContainer.innerHTML = '';
-    createPetCards(pageNum);
+    createPetCards(arrForPage, pageNum);
 });
 
 pageNext.addEventListener('click', () => {
@@ -163,7 +196,7 @@ pageNext.addEventListener('click', () => {
     showPageNum();
 
     cardsContainer.innerHTML = '';
-    createPetCards(pageNum);
+    createPetCards(arrForPage, pageNum);
 });
 
 pagePrev.addEventListener('click', () => {
@@ -177,10 +210,8 @@ pagePrev.addEventListener('click', () => {
     showPageNum();
 
     cardsContainer.innerHTML = '';
-    createPetCards(pageNum);
+    createPetCards(arrForPage, pageNum);
 });
-
-changePageClass();
 
 function changePageClass() {
     if (pageNum >= pages) {
@@ -203,16 +234,16 @@ function changePageClass() {
 window.addEventListener('resize', () => {
     getData().then(() => {
         countPages();
-        getSubArrays();
+        getArrForPage(petsPerPage);
 
         if (pageNum > pages) {
             pageNum = pages;
             showPageNum();
         };
-        changePageClass();
 
         cardsContainer.innerHTML = '';
-        createPetCards(pageNum);
+        createPetCards(arrForPage, pageNum);
+        changePageClass();
     });
 });
 
@@ -221,7 +252,6 @@ window.addEventListener('resize', () => {
 cardsContainer.addEventListener('click', (e) => {
     if (e.target.closest('.card')) {
         clickedPet = e.target.closest('.card').getAttribute('data-pet');
-        // console.log(clickedPet);
 
         getClickedCard();
         openPetPopup();
@@ -230,7 +260,6 @@ cardsContainer.addEventListener('click', (e) => {
 
 function getClickedCard() {
     clickedData = data.find(card => card.name === clickedPet);
-    // console.log(clickedData);
 
     return clickedData;
 }
