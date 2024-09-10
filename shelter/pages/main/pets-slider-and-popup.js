@@ -21,7 +21,14 @@ let petCard,
     petsPerPage,
     allArrays = [],
     subArray,
-    nextClick = 0;
+    nextClick = 0,
+    arrForPage = [],
+    arr3Pets,
+    arr6Pets,
+    arr8Pets,
+    arrFor1280px,
+    arrFor768px,
+    arrFor320px;
 
 // Main Page - Slider-Carousel
 // Get Data
@@ -65,7 +72,9 @@ for (let i = 1; i <= 6; i++) {
 
 getData().then(() => {
     countPages();
-    getSubArrays();
+    randomSubArrays();
+    copySubArrays();
+    getArrForPage(petsPerPage);
     clearPetSlider();
     createPetCards();
     checkScreenWidth();
@@ -81,22 +90,50 @@ function getMainArr() {
     return mainArr;
 }
 
-function getSubArrays() {
-    allArrays = [];
+function randomSubArrays() {
+    arr8Pets = getAllArrays(8);
+    arr6Pets = getAllArrays(6);
+    arr3Pets = getAllArrays(3);
 
-    for (let i = 0; i < mainArr.length; i += petsPerPage) {
-        subArray = [];
+    function getAllArrays(num) {
+        allArrays = [];
 
-        for (let j = 0; j < petsPerPage; j++) {
-            subArray.push(mainArr[i + j]);
+        for (let i = 0; i < mainArr.length; i += num) {
+            subArray = [];
+
+            for (let j = 0; j < num; j++) {
+                subArray.push(mainArr[i + j]);
+            }
+
+            randomArr = subArray.sort((a, b) => 0.5 - Math.random());
+
+            allArrays.push(randomArr);
         }
 
-        randomArr = subArray.sort((a, b) => 0.5 - Math.random());
-
-        allArrays.push(randomArr);
+        return allArrays;
     }
 
-    return allArrays;
+    return (arr8Pets, arr6Pets, arr3Pets);
+}
+
+function copySubArrays() {
+    arrFor1280px = [...arr8Pets];
+    arrFor768px = [...arr6Pets];
+    arrFor320px = [...arr3Pets];
+
+    return (arrFor1280px, arrFor768px, arrFor320px);
+}
+
+function getArrForPage(num) {
+    if (num === 8) {
+        arrForPage = arrFor1280px;
+    } else if (num === 6) {
+        arrForPage = arrFor768px;
+    } else if (num === 3) {
+        arrForPage = arrFor320px;
+    }
+
+    return (arrForPage);
 }
 
 // Show Pets Slider
@@ -108,8 +145,7 @@ function clearPetSlider() {
 }
 
 function createPetCards() {
-    // console.log(allArrays);
-    allArrays.forEach(item => {
+    arrForPage.forEach(item => {
         item.forEach(index => {
             showPetSlide(data[index]);
         });
@@ -173,13 +209,13 @@ if (petsArrowNext) {
 
         petIndex += petsNumber;
         pageNum += 1;
-        // console.log('petIndex', petIndex);
-        // console.log(pageNum);
+
         getData().then(changeCardClass(petIndex));
 
 
-        if (pageNum > allArrays.length - 1) {
-            allArrays.push(...allArrays);
+        if (pageNum > arrForPage.length - 1) {
+            arrForPage.push(...arrForPage);
+            // console.log(arrForPage);
             createPetCards();
         }
 
@@ -194,7 +230,6 @@ if (petsArrowPrev) {
             slidePetCards(-turn);
 
             petIndex -= petsNumber;
-            // console.log('petIndex', petIndex);
 
             getData().then(changeCardClass(petIndex));
         } else if (nextClick < 1) {
@@ -203,11 +238,12 @@ if (petsArrowPrev) {
 
             getData().then(() => {
                 countPages();
-                getSubArrays();
+                randomSubArrays();
+                copySubArrays();
+                getArrForPage(petsPerPage);
                 clearPetSlider();
                 createPetCards();
                 checkScreenWidth();
-                // slidePetCards(petIndex);
                 slidePetCards();
                 changeCardClass(petIndex);
             });
@@ -236,11 +272,10 @@ window.addEventListener('resize', () => {
 
     getData().then(() => {
         countPages();
-        getSubArrays();
+        getArrForPage(petsPerPage);
         clearPetSlider();
         createPetCards();
         checkScreenWidth();
-        // slidePetCards(petIndex);
         slidePetCards();
         changeCardClass(petIndex);
     });
