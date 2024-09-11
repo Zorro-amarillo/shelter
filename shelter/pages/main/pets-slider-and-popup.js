@@ -125,11 +125,11 @@ function copySubArrays() {
 }
 
 function getArrForPage(num) {
-    if (num === 8) {
+    if (num === 3) {
         arrForPage = arrFor1280px;
-    } else if (num === 6) {
+    } else if (num === 2) {
         arrForPage = arrFor768px;
-    } else if (num === 3) {
+    } else if (num === 1) {
         arrForPage = arrFor320px;
     }
 
@@ -215,7 +215,6 @@ if (petsArrowNext) {
 
         if (pageNum > arrForPage.length - 1) {
             arrForPage.push(...arrForPage);
-            // console.log(arrForPage);
             createPetCards();
         }
 
