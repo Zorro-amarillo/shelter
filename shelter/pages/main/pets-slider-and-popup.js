@@ -23,12 +23,7 @@ let petCard,
     subArray,
     nextClick = 0,
     arrForPage = [],
-    arr3Pets,
-    arr6Pets,
-    arr8Pets,
-    arrFor1280px,
-    arrFor768px,
-    arrFor320px;
+    arrPets;
 
 // Main Page - Slider-Carousel
 // Get Data
@@ -74,7 +69,6 @@ getData().then(() => {
     countPages();
     randomSubArrays();
     copySubArrays();
-    getArrForPage(petsPerPage);
     clearPetSlider();
     createPetCards();
     checkScreenWidth();
@@ -91,9 +85,7 @@ function getMainArr() {
 }
 
 function randomSubArrays() {
-    arr8Pets = getAllArrays(8);
-    arr6Pets = getAllArrays(6);
-    arr3Pets = getAllArrays(3);
+    arrPets = getAllArrays(4);
 
     function getAllArrays(num) {
         allArrays = [];
@@ -113,27 +105,13 @@ function randomSubArrays() {
         return allArrays;
     }
 
-    return (arr8Pets, arr6Pets, arr3Pets);
+    return (arrPets);
 }
 
 function copySubArrays() {
-    arrFor1280px = [...arr8Pets];
-    arrFor768px = [...arr6Pets];
-    arrFor320px = [...arr3Pets];
+    arrForPage = [...arrPets];
 
-    return (arrFor1280px, arrFor768px, arrFor320px);
-}
-
-function getArrForPage(num) {
-    if (num === 3) {
-        arrForPage = arrFor1280px;
-    } else if (num === 2) {
-        arrForPage = arrFor768px;
-    } else if (num === 1) {
-        arrForPage = arrFor320px;
-    }
-
-    return (arrForPage);
+    return arrForPage;
 }
 
 // Show Pets Slider
@@ -193,6 +171,10 @@ function checkScreenWidth() {
 function slidePetCards(offset = 0) {
     slideOffset += offset;
 
+    if (slideOffset > 0) {
+        slideOffset = 0;
+    }
+
     petsSliderWrap.style.transform = `translate(${slideOffset}px)`;
     petsSliderWrap.style.transition = 'transform .7s';
 }
@@ -239,7 +221,6 @@ if (petsArrowPrev) {
                 countPages();
                 randomSubArrays();
                 copySubArrays();
-                getArrForPage(petsPerPage);
                 clearPetSlider();
                 createPetCards();
                 checkScreenWidth();
@@ -271,7 +252,6 @@ window.addEventListener('resize', () => {
 
     getData().then(() => {
         countPages();
-        getArrForPage(petsPerPage);
         clearPetSlider();
         createPetCards();
         checkScreenWidth();
