@@ -235,6 +235,10 @@ if (petsArrowPrev) {
 };
 
 function changeCardClass(index) {
+    if (index < 0) {
+        index = 0;
+    }
+
     [...petsSliderWrap.children].forEach(item => {
         item.classList.remove('pet-card_active');
     });
