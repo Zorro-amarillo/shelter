@@ -1136,7 +1136,7 @@ body {
     }
 
     .nav {
-        position: absolute;
+        position: fixed;
         top: 0;
         right: -320px;
         display: flex;
