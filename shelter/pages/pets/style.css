@@ -1,0 +1,238 @@
+.pets-main {
+    background-color: var(--color-light-l);
+}
+
+/* Header styles start */
+
+.pets-header .nav-link:hover {
+    color: var(--color-black);
+}
+
+.header-container {
+    width: 100%;
+    background: none;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.logo-title,
+.logo-subtitle,
+.nav-link {
+    color: #545454;
+}
+
+.nav-link.active {
+    color: #292929;
+    cursor: default;
+}
+
+/* Header styles end */
+
+/* Pets section styles start */
+
+.pets-page.pets-title {
+    margin-bottom: 60px;
+    color: var(--color-h2)
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 30px;
+    margin-bottom: 60px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.card:hover {
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 35px 14px rgba(13, 13, 13, 0.04);
+    cursor: pointer;
+}
+
+.card:hover .button-transparent {
+    background: var(--color-main-light);
+    border: 2px solid var(--color-main-light);
+}
+
+.pets-section .pet-card {
+    padding-bottom: 0;
+}
+
+.pet-card__pet-name {
+    margin-top: 30px;
+}
+
+.button-transparent {
+    margin-bottom: 30px;
+}
+
+.pets-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 20px;
+}
+
+.btn-paginator-inactive {
+    width: 52px;
+    border: 2px solid var(--color-dark-s);
+    color: var(--color-dark-s);
+    background: transparent;
+    border-radius: 100px;
+}
+
+.btn-paginator-inactive:hover {
+    cursor: default;
+    border: 2px solid var(--color-dark-s);
+    color: var(--color-dark-s);
+    background: transparent;
+}
+
+.arrow.active {
+    background: #F1CDB3;
+    border: none;
+    cursor: default;
+}
+
+.page_active {
+    background: #F1CDB3;
+    border: none;
+}
+
+.page_active:hover {
+    background: #F1CDB3;
+    border: none;
+    cursor: default;
+}
+
+/* Pets section styles end */
+
+/* Header styles start */
+
+.pets-footer .footer-container {
+    padding-top: 55px;
+}
+
+/* Header styles end */
+
+/* Media queries start */
+
+@media (max-width: 1200px) {
+    .pets-section .cards-container {
+        justify-content: space-evenly;
+        column-gap: 40px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .cards-container {
+        justify-content: center;
+        column-gap: 40px;
+        row-gap: 27px;
+        margin-bottom: 40px;
+    }
+
+    .pets-section {
+        padding-bottom: 74px;
+    }
+
+    .pet-card:nth-child(2) {
+        margin-right: 0;
+    }
+
+    .pets-page.pets-title {
+        margin-bottom: 30px;
+    }
+
+    .pet-card:nth-child(4) {
+        display: flex;
+    }
+
+    .pets-footer .footer-container {
+        padding-top: 30px;
+    }
+
+    .pets-nav__burger-line {
+        background-color: #000000;
+    }
+
+    .pets-page.pets-title {
+        max-width: 100%;
+    }
+
+    .pets-main .pet-card {
+        max-width: 270px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pets-section .cards-container {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .pets-section .pet-card:nth-child(3) {
+        display: flex;
+    }
+}
+
+@media (max-width: 480px) {
+    .pets-main .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .pets-main .pets-navigation {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 320px) {
+    .pet-card:nth-child(3) {
+        display: flex;
+    }
+
+    .pets-page.pets-title {
+        margin-bottom: 42px;
+    }
+
+    .pets-main .pet-card {
+        margin-bottom: 0;
+    }
+
+    .cards-container {
+        row-gap: 29px;
+        margin-bottom: 43px;
+    }
+
+
+    .pets-main .pets-section {
+        padding-bottom: 42px;
+    }
+}
+
+@media (hover: none) {
+    .pets-header .nav-link:hover {
+        color: #545454;
+    }
+
+    .card:hover {
+        cursor: default;
+    }
+
+    .card:hover .button-transparent {
+        background: transparent;
+        border: 2px solid var(--color-main);
+    }
+}
+
+/* Media queries end */
